@@ -1,61 +1,39 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Turn a link or plain text into a downloadable QR code in your browser.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
   <title>QR Code Generator</title>
-  <link rel="icon" type="image/svg+xml" href="img/favicon.svg" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="vendor/qrcodegen.js" defer></script>
+  <script src="script.js" defer></script>
 </head>
 <body>
-
-  <div id="intro-overlay">
-    <div class="intro-content">
-      <svg id="intro-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="#6366f1">
-        <rect width="12" height="12" x="4" y="4" rx="2" ry="2"/>
-        <rect width="12" height="12" x="20" y="20" rx="2" ry="2"/>
-        <rect width="12" height="12" x="40" y="40" rx="2" ry="2"/>
-      </svg>
-      <h1 id="intro-text">QR Code Generator</h1>
-      <p id="intro-subtitle">Create and share scannable codes in seconds</p>
-      <div id="intro-qr"></div>
-      <button id="start-btn">Start</button>
-    </div>
-  </div>
-
-  <!-- Banner -->
-  <header class="banner">
-    <span>© 2025 Abhijay Panwar. All rights reserved.</span>
-    <a href="https://github.com/linux-cmd" target="_blank" aria-label="GitHub">
-      <img src="img/github_icon.svg" alt="GitHub" />
-    </a>
-  </header>
-
-  <!-- Main App -->
-  <main class="app">
-    <div class="card">
-      <h1 class="title">QR Code Generator</h1>
-      <p class="subtitle">Enter a link or text below</p>
-      <div class="controls">
-        <input id="input-text" type="text" placeholder="https://example.com" />
-        <button id="generate-btn">Generate</button>
+  <main>
+    <section class="card" aria-labelledby="title">
+      <p class="eyebrow">Browser tool</p>
+      <h1 id="title">QR Code Generator</h1>
+      <p class="subtitle">Turn a link or text into a QR code you can save and share.</p>
+      <noscript><p class="notice">Enable JavaScript to generate a QR code.</p></noscript>
+      <form id="qr-form" novalidate>
+        <label for="input-text">Link or text</label>
+        <textarea id="input-text" rows="3" spellcheck="false" autocomplete="off" maxlength="1201"
+          placeholder="https://example.com" aria-describedby="input-help input-error"></textarea>
+        <p id="input-help" class="hint">Your input stays on this device. Up to 1,200 UTF-8 bytes.</p>
+        <p id="input-error" class="error" role="alert"></p>
+        <button id="generate-btn" type="submit" disabled>Generate QR code</button>
+      </form>
+      <p id="result-status" class="hint" role="status"></p>
+      <div id="qr-result" hidden>
+        <canvas id="qr-code" role="img" aria-label="Generated QR code"></canvas>
+        <button id="download-btn" class="secondary" type="button">Download PNG</button>
       </div>
-      <div id="qr-code" class="qr-box"></div>
-    </div>
+    </section>
+    <footer>&copy; 2025 Abhijay Panwar &middot; <a href="https://github.com/linux-cmd/QR_code_generator">Source on GitHub</a></footer>
   </main>
-
-  <!-- Background Music -->
-  <audio autoplay loop muted id="bg-music">
-    <source src="bg_music/ambient-music.mp3" type="audio/mpeg" />
-  </audio>
-
-  <!-- Sound Controls -->
-  <div class="sound-control">
-    <button id="mute-btn">🔈</button>
-    <input type="range" id="volume-slider" min="0" max="1" step="0.01" value="0.5" />
-  </div>
-
-  <script src="https://cdn.jsdelivr.net/npm/qrcodejs/qrcode.min.js"></script>
-  <script src="script.js"></script>
 </body>
 </html>
+
